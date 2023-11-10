@@ -1,1 +1,1 @@
-Kinda busy with modrinth page rn gonna make here soon.
+Soon.
