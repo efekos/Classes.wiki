@@ -124,8 +124,9 @@ depend:
 
 # Adding a criteria
 
-Let's start with the easiest thing, level criteria! Level criterias are simply ways of getting levels. Almost every event about player calls a `CriteriaCheckEvent`, and handles
-giving exp and level to player. To make your criteria work just like any other, you need to use an `ILevelCriteria`. For example:
+Let's start with the easiest thing, level criteria! Level criterias are simply ways of getting levels. Almost every event
+about player calls a [CriteriaCheckEvent](https://efekos.github.io/ClassesAPI/dev/efekos/classes/api/event/CriteriaCheckEvent.html),
+and handles giving exp and level to player. To make your criteria work just like any other, you need to use an [ILevelCriteria](https://efekos.github.io/ClassesAPI/dev/efekos/classes/api/i/ILevelCriteria.html). For example:
 
 ````java
 package me.efekos.newplugin.criteria;
@@ -142,7 +143,8 @@ public class MovementCriteria implements ILevelCriteria {
 }
 ````
 
-Then, you need to register the criteria to `LevelCriteriaRegistry` in your main class.
+Then, you need to register the criteria to [LevelCriteriaRegistry](https://efekos.github.io/ClassesAPI/dev/efekos/classes/api/registry/LevelCriteriaRegistry.html)
+in your main class.
 
 ````java
 import dev.efekos.classes.api.registry.LevelCriteriaRegistry;
@@ -175,3 +177,46 @@ class Main extends JavaPlugin {
     }
 }
 ````
+
+# Adding a Modifier
+
+Registering a modifier works kinda the same way, so I'll just explain how [IModifier](https://efekos.github.io/ClassesAPI/dev/efekos/classes/api/i/IModifier.html)s work.
+
+````java
+package me.efekos.newplugin.modifier;
+
+import dev.efekos.classes.api.i.IModifier;
+import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+
+public class JumpBoostModifier implements IModifier {
+    @Override
+    public void apply(Player player, int level, double value) { // executed everytime player respawns and when joins to the class.
+        player.addPotionEffect(new PotionEffect(PotionEffectType.JUMP,(int) (level*value*60*20),2,true,true,true));
+    }
+
+    @Override
+    public void deapply(Player player) { // executed when player leaves the class.
+        player.removePotionEffect(PotionEffectType.JUMP);
+    }
+
+    @Override
+    public String getDescription(int level, double value) { // executed with level of the player that will see this and the value that's given for this modifier in class. 
+        return "Gives you jump boost for %a% minutes" // default chat color is yellow.
+                .replace("%a%",ChatColor.AQUA+""+Math.floor(level*value)+ChatColor.YELLOW);
+    }
+
+    @Override
+    public boolean isPositive(int level, double value) { // this is important to know about where to put this modifier in /class info menu.
+        return Math.floor(level*value)>0;
+    }
+}
+
+````
+
+# Adding a Perk
+
+Registering a perk is the same way too, all you have to do is take a look at [IPerk](https://efekos.github.io/ClassesAPI/dev/efekos/classes/api/i/IPerk.html)s.
+
