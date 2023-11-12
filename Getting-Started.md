@@ -33,7 +33,7 @@ implementation 'com.github.efekos:ClassesAPI:1.0.0-3'
 
 # Accessing to the services
 
-Classes make its API work using server services. So you need to use `Server#getServerServicesManager` in your main plugin class to access a service. For example:
+Classes make its API work using server services. So you need to use `Server#getServicesManager` in your main plugin class to access a service. For example:
 
 ````java
 package me.efekos.newplugin;
@@ -112,7 +112,7 @@ class Main extends JavaPlugin {
 }
 ````
 
-> **NOTE** - If you see any error, there is a high change that it's because the server loads your plugin before Classes, so there is no services when you try to get the services. You need to
+> **NOTE** - If you see any error, there is a high chance that it's because the server loads your plugin before Classes, so there is no services when you try to get the services. You need to
 > make your plugin depend on Classes in the `plugin.yml` file. Like this:
 ````yaml
 name: Classes
